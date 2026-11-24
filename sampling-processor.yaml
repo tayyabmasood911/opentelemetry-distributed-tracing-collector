@@ -1,4 +1,52 @@
+# -----------------------------------------------------------------------------
+# Enterprise Tail-Sampling & Rate-Limiting Policy Definition
+# -----------------------------------------------------------------------------
 processors:
-  probabilistic_sampler:
-    hash_seed: 22
-    sampling_percentage: 15.0
+  tail_sampling:
+    decision_wait: 10s
+    num_traces: 100000
+    expected_new_traces_per_sec: 2000
+    policies:
+      # 1. Capture 100% of all traces containing an unhandled error status
+      - name: error-status-capture
+        type: status_code
+        status_code:
+          status_codes:
+            - ERROR
+
+      # 2. Capture 100% of HTTP 5xx server-side failures
+      - name: http-5xx-server-errors
+        type: numeric_attribute
+        numeric_attribute:
+          key: "http.status_code"
+          value_condition:
+            greater_than_or_equal: 500
+
+      # 3. Capture 100% of slow operations exceeding 500ms
+      - name: slow-latency-spans
+        type: latency
+        latency:
+          threshold_ms: 500
+
+      # 4. Filter and capture specific payment or checkout endpoints
+      - name: mission-critical-routes
+        type: string_attribute
+        string_attribute:
+          key: "http.route"
+          values:
+            - "/api/v1/checkout"
+            - "/api/v1/payment"
+            - "/api/v1/auth"
+          enabled_regex_matching: false
+
+      # 5. Keep uniform 15% sample rate across all baseline healthy transactions
+      - name: baseline-healthy-traffic
+        type: probabilistic
+        probabilistic:
+          sampling_percentage: 15.0
+
+      # 6. Safety cap rate limiting per second
+      - name: emergency-rate-limit
+        type: rate_limiting
+        rate_limiting:
+          spans_per_second: 1000

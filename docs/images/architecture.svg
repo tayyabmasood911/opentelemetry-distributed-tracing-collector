@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="100%" height="100%" style="background:#ffffff; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+  <defs>
+    <filter id="softShadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="640" fill="#ffffff"/>
+
+  <!-- Top Title Bar -->
+  <rect x="40" y="24" width="1120" height="60" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" filter="url(#softShadow)"/>
+  <text x="70" y="60" fill="#0f172a" font-size="20" font-weight="700" letter-spacing="0.3">OpenTelemetry Distributed Tracing &amp; Collector Architecture</text>
+  <rect x="910" y="40" width="110" height="26" rx="13" fill="#ecfdf5" stroke="#10b981" stroke-width="1"/>
+  <text x="925" y="58" fill="#047857" font-size="12" font-weight="600">PRODUCTION</text>
+  <rect x="1030" y="40" width="100" height="26" rx="13" fill="#eff6ff" stroke="#3b82f6" stroke-width="1"/>
+  <text x="1045" y="58" fill="#1d4ed8" font-size="12" font-weight="600">OPENTELEMETRY</text>
+
+  <!-- COLUMN 1: Instrumentations & Ingestion -->
+  <rect x="40" y="110" width="250" height="490" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#softShadow)"/>
+  <rect x="40" y="110" width="250" height="40" rx="8" fill="#f1f5f9"/>
+  <text x="60" y="136" fill="#0284c7" font-size="13" font-weight="700">1. INSTRUMENTED APPS</text>
+
+  <rect x="60" y="170" width="210" height="70" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="75" y="198" fill="#0f172a" font-size="14" font-weight="600">Go &amp; Python Services</text>
+  <text x="75" y="222" fill="#64748b" font-size="11">OTel SDK Auto-Instrumentation</text>
+
+  <rect x="60" y="260" width="210" height="70" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="75" y="288" fill="#0f172a" font-size="14" font-weight="600">Java &amp; Node.js Services</text>
+  <text x="75" y="212" fill="#64748b" font-size="11">W3C TraceContext Propagation</text>
+
+  <rect x="60" y="350" width="210" height="70" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="75" y="378" fill="#0f172a" font-size="14" font-weight="600">Envoy &amp; Service Mesh</text>
+  <text x="75" y="402" fill="#64748b" font-size="11">Ingress Spans &amp; HTTP Metadata</text>
+
+  <rect x="60" y="440" width="210" height="70" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="75" y="468" fill="#0f172a" font-size="14" font-weight="600">OTLP Protocol</text>
+  <text x="75" y="492" fill="#64748b" font-size="11">gRPC :4317 / HTTP :4318</text>
+
+  <!-- COLUMN 2: OTel Collector Pipeline -->
+  <rect x="330" y="110" width="250" height="490" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#softShadow)"/>
+  <rect x="330" y="110" width="250" height="40" rx="8" fill="#f1f5f9"/>
+  <text x="350" y="136" fill="#6366f1" font-size="13" font-weight="700">2. RECEIVER &amp; SECURITY</text>
+
+  <rect x="350" y="170" width="210" height="70" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="365" y="198" fill="#0f172a" font-size="14" font-weight="600">OTLP Receiver Engine</text>
+  <text x="365" y="222" fill="#64748b" font-size="11">Concurrent High-Throughput Buffers</text>
+
+  <rect x="350" y="260" width="210" height="70" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="365" y="288" fill="#0f172a" font-size="14" font-weight="600">Memory Limiter Guard</text>
+  <text x="365" y="312" fill="#64748b" font-size="11">Drops Spans at 80% to Prevent OOM</text>
+
+  <rect x="350" y="350" width="210" height="70" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="365" y="378" fill="#0f172a" font-size="14" font-weight="600">Resource Detection</text>
+  <text x="365" y="402" fill="#64748b" font-size="11">K8s Pod, Host &amp; Cloud Attributes</text>
+
+  <rect x="350" y="440" width="210" height="70" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="365" y="468" fill="#0f172a" font-size="14" font-weight="600">PII Sanitization</text>
+  <text x="365" y="492" fill="#64748b" font-size="11">Redacts Tokens, Auth &amp; Secrets</text>
+
+  <!-- COLUMN 3: Intelligent Sampling & Batching -->
+  <rect x="620" y="110" width="250" height="490" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#softShadow)"/>
+  <rect x="620" y="110" width="250" height="40" rx="8" fill="#f1f5f9"/>
+  <text x="640" y="136" fill="#d97706" font-size="13" font-weight="700">3. SAMPLING &amp; BATCH</text>
+
+  <rect x="640" y="170" width="210" height="70" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="655" y="198" fill="#0f172a" font-size="14" font-weight="600">Tail-Based Sampling</text>
+  <text x="655" y="222" fill="#64748b" font-size="11">100% of Errors &amp; Latency &gt; 500ms</text>
+
+  <rect x="640" y="260" width="210" height="70" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="655" y="288" fill="#0f172a" font-size="14" font-weight="600">Probabilistic Sampler</text>
+  <text x="655" y="312" fill="#64748b" font-size="11">15% Uniform Baseline Tracing</text>
+
+  <rect x="640" y="350" width="210" height="70" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="655" y="378" fill="#0f172a" font-size="14" font-weight="600">Dynamic Batch Processor</text>
+  <text x="655" y="402" fill="#64748b" font-size="11">Batches 8192 Spans / 200ms Window</text>
+
+  <rect x="640" y="440" width="210" height="70" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="655" y="468" fill="#0f172a" font-size="14" font-weight="600">Health &amp; zPages Extension</text>
+  <text x="655" y="492" fill="#64748b" font-size="11">Liveness Probe :13133</text>
+
+  <!-- COLUMN 4: Backends & Visualization -->
+  <rect x="910" y="110" width="250" height="490" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" filter="url(#softShadow)"/>
+  <rect x="910" y="110" width="250" height="40" rx="8" fill="#f1f5f9"/>
+  <text x="930" y="136" fill="#059669" font-size="13" font-weight="700">4. TRACING PLATFORMS</text>
+
+  <rect x="930" y="170" width="210" height="70" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="945" y="198" fill="#0f172a" font-size="14" font-weight="600">Jaeger All-in-One</text>
+  <text x="945" y="222" fill="#64748b" font-size="11">Flamegraphs &amp; Dependency Maps</text>
+
+  <rect x="930" y="260" width="210" height="70" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="945" y="288" fill="#0f172a" font-size="14" font-weight="600">Grafana Tempo</text>
+  <text x="945" y="312" fill="#64748b" font-size="11">Object-Store Massive Scale Traces</text>
+
+  <rect x="930" y="350" width="210" height="70" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="945" y="378" fill="#0f172a" font-size="14" font-weight="600">Prometheus Metrics</text>
+  <text x="945" y="402" fill="#64748b" font-size="11">Span-to-Metrics Rate &amp; Duration</text>
+
+  <rect x="930" y="440" width="210" height="70" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="945" y="468" fill="#0f172a" font-size="14" font-weight="600">Multi-Cloud Exporters</text>
+  <text x="945" y="492" fill="#64748b" font-size="11">AWS X-Ray &amp; Datadog Integrations</text>
+
+  <!-- Connectors -->
+  <path d="M 290 205 L 330 205" stroke="#94a3b8" stroke-width="2"/>
+  <path d="M 580 205 L 620 205" stroke="#94a3b8" stroke-width="2"/>
+  <path d="M 870 205 L 910 205" stroke="#94a3b8" stroke-width="2"/>
+
+  <path d="M 290 385 L 330 385" stroke="#94a3b8" stroke-width="2"/>
+  <path d="M 580 385 L 620 385" stroke="#94a3b8" stroke-width="2"/>
+  <path d="M 870 385 L 910 385" stroke="#94a3b8" stroke-width="2"/>
+</svg>
