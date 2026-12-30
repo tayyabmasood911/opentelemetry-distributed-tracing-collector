@@ -60,12 +60,16 @@ processors:
       - name: sample-errors-100-percent
         type: status_code
         status_code: { status_codes: [ERROR] }
-      - name: sample-high-latency
+      - name: sample-http-5xx
         type: numeric_attribute
         numeric_attribute:
           key: "http.status_code"
           value_condition:
             greater_than_or_equal: 500
+      - name: sample-high-latency
+        type: latency
+        latency:
+          threshold_ms: 500
       - name: baseline-probabilistic
         type: probabilistic
         probabilistic: { sampling_percentage: 15.0 }
@@ -76,10 +80,11 @@ exporters:
     tls:
       insecure: true
 
-  otlp/tempo:
-    endpoint: "tempo:4317"
-    tls:
-      insecure: true
+  # Optional Tempo exporter (enable when a Tempo backend is deployed)
+  # otlp/tempo:
+  #   endpoint: "tempo:4317"
+  #   tls:
+  #     insecure: true
 
   prometheus:
     endpoint: "0.0.0.0:8889"
@@ -102,7 +107,7 @@ service:
     traces:
       receivers: [otlp, jaeger, zipkin]
       processors: [memory_limiter, resourcedetection, transform, tail_sampling, batch]
-      exporters: [otlp/jaeger, otlp/tempo, debug]
+      exporters: [otlp/jaeger, debug]
     metrics:
       receivers: [otlp, prometheus]
       processors: [memory_limiter, batch]

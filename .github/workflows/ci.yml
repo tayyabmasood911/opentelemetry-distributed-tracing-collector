@@ -1,4 +1,4 @@
-name: Production CI/CD Pipeline
+name: CI Validation Pipeline
 on:
   push:
     branches: [ main ]
@@ -12,16 +12,31 @@ jobs:
       - name: Checkout Source Code
         uses: actions/checkout@v4
 
-      - name: Set up Environment
+      - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
-      - name: Verify Configurations & Syntax
-        run: |
-          echo "Validating syntax, schemas, and configurations..."
-          python -m unittest discover -s tests -p "test_*.py" || true
+      - name: Install Validation Dependencies
+        run: pip install pyyaml pytest
 
-      - name: Security & Vulnerability Audit
+      - name: Check Python Syntax
+        run: python3 -m py_compile sample-app/app.py tests/test_validation.py
+
+      - name: Validate YAML & Kubernetes Manifests
         run: |
-          echo "Scanning configuration files for security vulnerabilities..."
+          python3 -c "
+          import glob, yaml
+          files = ['docker-compose.yml', 'otel-collector-config.yaml', 'sampling-processor.yaml', 'prometheus.yml', '.github/workflows/ci.yml'] + sorted(glob.glob('k8s/*.yaml'))
+          for f in files:
+              with open(f, encoding='utf-8') as fh:
+                  list(yaml.safe_load_all(fh))
+              print(f'[OK] {f}')
+          "
+
+      - name: Validate Prometheus Config
+        run: |
+          docker run --rm --entrypoint promtool -v "${PWD}/prometheus.yml:/etc/prometheus/prometheus.yml:ro" prom/prometheus:v2.51.0 check config /etc/prometheus/prometheus.yml
+
+      - name: Run Unit Tests
+        run: python3 -m pytest -v

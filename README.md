@@ -18,7 +18,7 @@
 
 ## :memo: Executive Summary
 
-**OpenTelemetry Distributed Tracing Collector** is an enterprise-grade production telemetry deployment that standardizes distributed request tracing, span sampling, and APM pipeline processing across heterogeneous microservices architectures. Using the vendor-neutral **OpenTelemetry (OTel) Collector**, this architecture captures, filters, redacts, and routes traces via standard OTLP protocols to distributed storage backends such as **Jaeger**, **Grafana Tempo**, **AWS X-Ray**, and **Datadog**.
+**OpenTelemetry Distributed Tracing Collector** is a reference telemetry deployment that standardizes distributed request tracing, span sampling, and pipeline processing across microservices architectures. Using the vendor-neutral **OpenTelemetry (OTel) Collector**, this stack captures, filters, redacts, and routes traces via standard OTLP protocols to backends such as **Jaeger** and exports metrics to **Prometheus**.
 
 Key operational outcomes:
 - **Intelligent Tail-Based Sampling:** Retains 100% of failed requests (HTTP 5xx) and latency anomalies (>500ms) while uniformly sampling 15% of healthy traffic to control storage spend.
@@ -84,13 +84,16 @@ Key operational outcomes:
 |   `-- images/              # White-theme architectural blueprints and vector diagrams
 |       |-- architecture.svg
 |       `-- architecture-white.jpg
-|-- scripts/                 # Operational validation and health check tooling
-|-- tests/                   # Component integrity and validation test suites
+|-- k8s/                     # Kubernetes ConfigMap, Deployment, and Service manifests
+|-- sample-app/              # Minimal Python app instrumented with OTLP trace/metric export
+|-- scripts/                 # Operational tooling (when added)
+|-- tests/                   # Component integrity and YAML validation test suites
 |-- .gitattributes           # Linguist configuration ensuring accurate YAML language detection
-|-- docker-compose.yml       # Production-grade local stack (OTel Collector, Jaeger, Prometheus)
+|-- docker-compose.yml       # Local stack (OTel Collector, Jaeger, Prometheus)
 |-- LICENSE                  # MIT Open Source License
-|-- Makefile                 # Operational targets for formatting, linting, and testing
+|-- Makefile                 # Operational targets for validation, linting, and testing
 |-- otel-collector-config.yaml # Core OpenTelemetry pipeline (Receivers, Processors, Exporters)
+|-- prometheus.yml           # Prometheus scrape config targeting OTel Collector (:8888, :8889)
 |-- README.md                # Enterprise architectural documentation
 |-- sampling-processor.yaml  # Tail-based sampling policies and rate-limiting rules
 `-- SECURITY.md              # Vulnerability disclosure and security policy
